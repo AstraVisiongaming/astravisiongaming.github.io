@@ -155,6 +155,7 @@ html.cur-usd .inr{ display:none }
 .team{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px }
 .member .ava{ aspect-ratio:4/3; border:1px dashed var(--line2); background:radial-gradient(ellipse at 50% 35%, #1d1f24, #111214);
               display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px }
+.member .ava img, .member .ava span{ width:min(62%,190px); aspect-ratio:1; height:auto; border-radius:50%; border:2px solid var(--gold); object-fit:cover; display:grid; place-items:center }
 .member .ava span{ font-family:var(--display); font-weight:300; font-size:64px; color:var(--gold); line-height:1 }
 .member .ava small{ font-family:var(--display); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#6b6862 }
 .member h3{ font-size:26px; font-weight:400; margin-top:18px }
@@ -220,5 +221,6 @@ footer a{ color:var(--ink2) }
   .kv div{ grid-template-columns:1fr; gap:2px }
   footer .wrap{ grid-template-columns:1fr }
   .member .ava{ aspect-ratio:16/9 }
+  .member .ava img, .member .ava span{ width:160px }
 }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto } }
