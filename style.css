@@ -105,12 +105,6 @@ section.alt{ background:var(--bg2) }
 .legend{ font-size:12.5px; color:var(--mute); margin-top:22px }
 
 /* services */
-.cur{ display:inline-flex; border:1px solid var(--line2); border-radius:2px; overflow:hidden }
-.cur button{ font-family:var(--display); font-size:12px; font-weight:600; letter-spacing:.16em; padding:9px 16px; background:none; border:0; color:var(--ink2); cursor:pointer }
-.cur button[aria-pressed="true"]{ background:var(--gold); color:#121212 }
-.usd{ display:none }
-html.cur-usd .usd{ display:inline }
-html.cur-usd .inr{ display:none }
 .price{ font-family:var(--display); font-weight:300; color:var(--gold); white-space:nowrap }
 .from{ font-size:12px; color:var(--mute); font-family:var(--display); letter-spacing:.14em; text-transform:uppercase; margin-right:6px }
 

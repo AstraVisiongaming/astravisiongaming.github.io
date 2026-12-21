@@ -1,26 +1,7 @@
-/* AstraVision website: currency toggle, copy island code, mailto enquiry form.
+/* AstraVision website: copy island code, mailto enquiry form.
    No tracking, no cookies, no storage, no network requests. */
 (function () {
   "use strict";
-  var root = document.documentElement;
-
-  /* Currency: INR for visitors whose clock is set to India, USD for everyone else. */
-  function setCur(c) {
-    root.classList.remove("cur-inr", "cur-usd");
-    root.classList.add("cur-" + c);
-    var btns = document.querySelectorAll(".cur button");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-cur") === c ? "true" : "false");
-    }
-  }
-  var tz = "";
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  setCur(/^Asia\/(Kolkata|Calcutta)$/.test(tz) ? "inr" : "usd");
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest(".cur button");
-    if (b) setCur(b.getAttribute("data-cur"));
-  });
-
   /* Copy island code */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".copy");
