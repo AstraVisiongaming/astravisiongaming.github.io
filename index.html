@@ -331,7 +331,7 @@
     <div>
       <div class="kicker">Contact</div>
       <h2>Have a game idea? <em>Let's build it.</em></h2>
-      <p class="lead">Email us one paragraph about your idea and your audience. We reply with questions and the right next step: a design document, a prototype or a full game.</p>
+      <p class="lead">Send us one paragraph about your idea and your audience. We reply with questions and the right next step: a design document, a prototype or a full game.</p>
       <a class="mail" href="mailto:astravisionx@gmail.com">astravisionx@gmail.com</a>
       <div class="kv">
         <div><span class="k">Time zone</span><span>India (IST, UTC+5:30), clients worldwide</span></div>
@@ -341,11 +341,15 @@
       </div>
     </div>
 
-    <form id="enquiry" action="mailto:astravisionx@gmail.com" method="post" enctype="text/plain" novalidate>
+    <form id="enquiry" action="https://formsubmit.co/astravisionx@gmail.com" method="post" novalidate>
+      <input type="hidden" name="_subject" value="New project enquiry from the AstraVision website">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="f2">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Company or channel <i>(optional)</i></label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       </div>
+      <div class="field"><label for="f-company">Company or channel <i>(optional)</i></label><input id="f-company" name="company" autocomplete="organization"></div>
       <div class="f2">
         <div class="field"><label for="f-type">Project type</label>
           <select id="f-type" name="project_type">
@@ -382,8 +386,8 @@
       </div>
       <div class="field"><label for="f-msg">Your idea</label><textarea id="f-msg" name="message" placeholder="Your audience, the game you have in mind, and any dates that matter." required></textarea></div>
       <div class="formfoot">
-        <button class="btn" type="submit">Open in my email app</button>
-        <p>This opens your own email app with the message filled in. Nothing is sent or stored until you press Send there.</p>
+        <button class="btn" type="submit">Send</button>
+        <p>Your message goes straight to our inbox through FormSubmit, a form-to-email service. We use your email only to reply.</p>
       </div>
       <p class="status" id="f-status" role="status" aria-live="polite"></p>
     </form>

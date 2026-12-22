@@ -1,5 +1,6 @@
-/* AstraVision website: copy island code, mailto enquiry form.
-   No tracking, no cookies, no storage, no network requests. */
+/* AstraVision website: copy island code, enquiry form.
+   No tracking, no cookies, no storage. The only network request is the form, sent to FormSubmit
+   (a form-to-email service) when the visitor presses Send. */
 (function () {
   "use strict";
   /* Copy island code */
@@ -15,30 +16,42 @@
     }
   });
 
-  /* Enquiry form: build a mailto link with subject and body, open the visitor's email app. */
+  /* Enquiry form: send the fields to FormSubmit, which emails them to us. Without JavaScript
+     the form posts to the same service as a normal page. */
   var form = document.getElementById("enquiry");
   if (!form) return;
   var status = document.getElementById("f-status");
+  var btn = form.querySelector('button[type="submit"]');
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var v = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
-    var name = v("f-name"), msg = v("f-msg");
-    if (!name || !msg) {
-      status.textContent = "Please add your name and a few lines about your idea.";
-      (name ? document.getElementById("f-msg") : document.getElementById("f-name")).focus();
+    var name = v("f-name"), mail = v("f-email"), msg = v("f-msg");
+    if (!name || !msg || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
+      status.textContent = "Please add your name, a working email address and a few lines about your idea.";
+      document.getElementById(!name ? "f-name" : (!msg ? "f-msg" : "f-email")).focus();
       return;
     }
-    var company = v("f-company"), type = v("f-type"), budget = v("f-budget"), time = v("f-time");
-    var subject = "Project enquiry: " + type + " - " + name + (company ? " (" + company + ")" : "");
-    var body =
-      "Name: " + name + "\n" +
-      "Company or channel: " + (company || "-") + "\n" +
-      "Project type: " + type + "\n" +
-      "Budget range: " + budget + "\n" +
-      "Timeline: " + time + "\n\n" +
-      msg + "\n";
-    window.location.href = "mailto:astravisionx@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    status.textContent = "Your email app should open now. If it doesn't, email us at astravisionx@gmail.com.";
+    if (form.querySelector('[name="_honey"]').value) return;
+    var data = {};
+    var els = form.elements;
+    for (var i = 0; i < els.length; i++) { if (els[i].name) data[els[i].name] = els[i].value.trim(); }
+    data._subject = "Project enquiry: " + data.project_type + " - " + name + (data.company ? " (" + data.company + ")" : "");
+    data._replyto = mail;
+    btn.disabled = true;
+    status.textContent = "Sending...";
+    fetch("https://formsubmit.co/ajax/astravisionx@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res && String(res.success) === "true") {
+        form.reset();
+        status.textContent = "Thanks, " + name + "! Your message has been sent. We reply within 2 working days.";
+      } else {
+        throw new Error("not sent");
+      }
+    }).catch(function () {
+      status.textContent = "Sorry, it didn't send. Please email us at astravisionx@gmail.com.";
+    }).then(function () { btn.disabled = false; });
   });
 })();
