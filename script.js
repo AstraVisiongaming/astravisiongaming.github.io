@@ -39,8 +39,11 @@
     data._replyto = mail;
     btn.disabled = true;
     status.textContent = "Sending...";
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
     fetch("https://formsubmit.co/ajax/astravisionx@gmail.com", {
       method: "POST",
+      signal: ctl ? ctl.signal : undefined,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(data)
     }).then(function (r) { return r.json(); }).then(function (res) {
@@ -52,6 +55,6 @@
       }
     }).catch(function () {
       status.textContent = "Sorry, it didn't send. Please email us at astravisionx@gmail.com.";
-    }).then(function () { btn.disabled = false; });
+    }).then(function () { clearTimeout(timer); btn.disabled = false; });
   });
 })();
