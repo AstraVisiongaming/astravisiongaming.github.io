@@ -1,5 +1,5 @@
 /* AstraVision website: copy island code, enquiry form.
-   No tracking, no cookies, no storage. The only network request is the form, sent to FormSubmit
+   No tracking, no cookies, no storage. The only network request is the form, sent to Web3Forms
    (a form-to-email service) when the visitor presses Send. */
 (function () {
   "use strict";
@@ -16,7 +16,7 @@
     }
   });
 
-  /* Enquiry form: send the fields to FormSubmit, which emails them to us. Without JavaScript
+  /* Enquiry form: send the fields to Web3Forms, which emails them to us. Without JavaScript
      the form posts to the same service as a normal page. */
   var form = document.getElementById("enquiry");
   if (!form) return;
@@ -31,17 +31,19 @@
       document.getElementById(!name ? "f-name" : (!msg ? "f-msg" : "f-email")).focus();
       return;
     }
-    if (form.querySelector('[name="_honey"]').value) return;
+    if (form.querySelector('[name="botcheck"]').checked) return;
     var data = {};
     var els = form.elements;
-    for (var i = 0; i < els.length; i++) { if (els[i].name) data[els[i].name] = els[i].value.trim(); }
-    data._subject = "Project enquiry: " + data.project_type + " - " + name + (data.company ? " (" + data.company + ")" : "");
-    data._replyto = mail;
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].name || els[i].type === "checkbox") continue;
+      data[els[i].name] = els[i].value.trim();
+    }
+    data.subject = "Project enquiry: " + data.project_type + " - " + name + (data.company ? " (" + data.company + ")" : "");
     btn.disabled = true;
     status.textContent = "Sending...";
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
-    fetch("https://formsubmit.co/ajax/astravisionx@gmail.com", {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       signal: ctl ? ctl.signal : undefined,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
