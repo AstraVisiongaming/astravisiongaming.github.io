@@ -51,7 +51,7 @@
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (res && String(res.success) === "true") {
         form.reset();
-        status.textContent = "Thanks, " + name + "! Your message has been sent. We reply within 2 working days.";
+        status.textContent = "Thanks, " + name + "! Your message has been sent. We reply within 24 hours.";
       } else {
         throw new Error("not sent");
       }
