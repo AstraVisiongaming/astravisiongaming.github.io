@@ -2,410 +2,229 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AstraVision · Fortnite game development studio, India</title>
-<meta name="description" content="AstraVision is an independent game studio in India that designs and builds complete Fortnite islands with UEFN and Verse. Eight islands live in Fortnite. Fixed quotes in US dollars.">
-<meta name="theme-color" content="#0d0e10">
-<meta property="og:title" content="AstraVision · Building Experiences. Creating Worlds.">
-<meta property="og:description" content="Independent Fortnite (UEFN) game development studio in India. Eight islands live in Fortnite.">
+<meta name="description" content="AstraVision designs, builds and launches complete Fortnite games with UEFN and Verse. Bring your idea and get a free game design document.">
+<meta name="theme-color" content="#090519">
+<link rel="canonical" href="https://astravisiongaming.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://astravisiongaming.github.io/">
-<meta property="og:image" content="https://astravisiongaming.github.io/img/hero_water_rider.jpg">
-<link rel="canonical" href="https://astravisiongaming.github.io/">
-<link rel="icon" type="image/svg+xml" href="img/AstraVision_mark_on_dark.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon_32.png">
-<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="AstraVision · Building Experiences. Creating Worlds.">
+<meta property="og:description" content="Independent Fortnite (UEFN) game development studio in India. Eight islands live in Fortnite.">
+<meta property="og:image" content="https://astravisiongaming.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AstraVision, Fortnite game development studio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#games">Skip to games</a>
+<div id="intro" hidden>
+  <canvas id="warp" aria-hidden="true"></canvas>
+  <img src="img/logo.webp" alt="Astra Vision">
+  <button class="btn ghost small" id="skip" type="button">Skip intro</button>
+</div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="AstraVision, back to top"><img src="img/AstraVision_logo_on_dark.svg" alt="AstraVision" width="117" height="22"></a>
-    <nav aria-label="Main">
-      <ul class="nav">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#process">How we work</a></li>
-        <li><a href="#team">Team</a></li>
-        <li class="keep"><a class="btn" href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<header id="nav">
+  <a href="#top" class="brand" aria-label="AstraVision home"><img src="img/mark.webp" alt="" width="58" height="40"><b>AstraVision</b></a>
+  <nav aria-label="Main">
+    <a href="#about">About</a><a href="#games">Games</a><a href="#play">Prototypes</a><a href="#services">Services</a><a href="#process">Process</a><a href="#team">Team</a>
+  </nav>
+  <a href="#plan" class="btn small">Plan your game</a>
 </header>
 
-<main id="main">
-
-<!-- HERO -->
-<section class="hero" id="top">
-  <img class="bg" src="img/hero_water_rider.jpg" alt="" width="1456" height="819" fetchpriority="high">
-  <div class="wrap">
-    <img class="mark" src="img/AstraVision_mark_on_dark.svg" alt="" width="54" height="51">
-    <div class="kicker">Fortnite game development studio · India</div>
-    <h1>We design and build <em>complete games</em> in Fortnite.</h1>
-    <p class="tag">Building Experiences. Creating Worlds.</p>
-    <p class="lead">AstraVision is an independent studio of three co-founders. We make Fortnite islands with Unreal Editor for Fortnite and Verse, from the first written plan to launch and the updates that follow.</p>
-    <div class="cta">
-      <a class="btn" href="#work">See our live islands</a>
-      <a class="btn ghost" href="#contact">Email us your idea</a>
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <h1>Let's build your <em>Fortnite game</em></h1>
+      <p>AstraVision is a premium Fortnite game development studio. Bring us your idea and we take it from the first plan to launch, and through the updates that follow.</p>
+      <p class="tag">Building Experiences. Creating Worlds.</p>
+      <div class="row"><a class="btn" href="#plan">Plan your game</a><a class="btn ghost" href="#games">Explore our worlds</a></div>
     </div>
-    <div class="facts">
-      <div><b>8</b><span>islands live in Fortnite today</span></div>
-      <div><b>10</b><span>island projects in our portfolio</span></div>
-      <div><b>3</b><span>co-founders who design and build every project</span></div>
-      <div><b>Free</b><span>game design document for every idea</span></div>
-    </div>
-  </div>
-  <div class="cap">Water Rider · live in Fortnite</div>
-</section>
-
-<!-- WORK -->
-<section class="sec" id="work">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="kicker">Live islands</div>
-        <h2>Play our work <em>today</em>.</h2>
-      </div>
-      <p class="lead">Eight of our islands are live in Fortnite. Open Fortnite, choose Island Code, and enter any code below. Every game carries an honest status label.</p>
-    </div>
-
-    <div class="games">
-      <article class="game">
-        <div class="pic"><img src="img/cool_the_sun.jpg" alt="Cool the Sun: a player flies up and sprays water on the giant Sun, earning coins" width="1280" height="720" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">Incremental sim · co-op · up to 6</span><span class="chip live">Live</span></div>
-          <h3>Cool the Sun</h3>
-          <p>Fly in zero gravity and spray water at one giant Sun that the whole server shares. Freeze it together, then rebirth for bigger rewards.</p>
-          <div class="code"><div><span class="k">Island code</span><b>2646-2046-8855</b><button class="copy" type="button" data-code="2646-2046-8855">Copy</button></div></div>
-        </div>
-      </article>
-
-      <article class="game">
-        <div class="pic"><img src="img/water_rider.jpg" alt="Water Rider: a jet ski collects coins between tropical islands" width="960" height="663" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">Endless runner and races</span><span class="chip live">Live</span></div>
-          <h3>Water Rider</h3>
-          <p>A relaxing endless jet-ski ride across tropical water. Dodge obstacles, grab power-ups, upgrade your boat and race your friends.</p>
-          <div class="code"><div><span class="k">Island code</span><b>7886-3244-4546</b><button class="copy" type="button" data-code="7886-3244-4546">Copy</button></div></div>
-        </div>
-      </article>
-
-      <article class="game">
-        <div class="pic"><img src="img/mega_ramp_skate.jpg" alt="Mega Ramp Skate Obby: a skater rides a wooden mega ramp at sunset above the clouds" width="1280" height="720" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">Skate obby · up to 9 riders</span><span class="chip live">Live</span></div>
-          <h3>Mega Ramp Skate Obby</h3>
-          <p>Ride down huge themed courses floating above the ocean: 65 levels, moving hazards, seven tricks and speed upgrades.</p>
-          <div class="code"><div><span class="k">Island code</span><b>8101-8308-9181</b><button class="copy" type="button" data-code="8101-8308-9181">Copy</button></div></div>
-        </div>
-      </article>
-
-      <article class="game">
-        <div class="pic"><img src="img/tile_dash.jpg" alt="Tile Dash: the colourful Dash Deck in a toy-brick hub town" width="960" height="502" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">Party survival · up to 16</span><span class="chip live">Live</span></div>
-          <h3>Tile Dash</h3>
-          <p>A colour is called and every other tile drops into the water. Be the last player standing, then spend your Bits in the Gadget Shop.</p>
-          <div class="code"><div><span class="k">Island code</span><b>8419-1956-6507</b><button class="copy" type="button" data-code="8419-1956-6507">Copy</button></div></div>
-        </div>
-      </article>
-
-      <article class="game">
-        <div class="pic"><img src="img/clean_the_popcorn.jpg" alt="Clean The Popcorn!: a cinema lobby buried in popcorn, with the snack counter behind" width="1280" height="720" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">Cleaning sim · co-op · 1-4</span><span class="chip live">Live</span></div>
-          <h3>Clean The Popcorn!</h3>
-          <p>Clean a cinema buried in popcorn, sell it for cash and upgrade your tools, room by room.</p>
-          <p class="credit">Our team did most of the development. Published on a partner's Fortnite account.</p>
-          <div class="code"><div><span class="k">Island code</span><b>5286-9316-0262</b><button class="copy" type="button" data-code="5286-9316-0262">Copy</button></div></div>
-        </div>
-      </article>
-
-      <article class="game">
-        <div class="pic"><img src="img/chicken_farm.jpg" alt="Chicken Farm: a player on the farm as a new duck breed moves into the coop" width="1280" height="720" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">Farm tycoon · up to 6</span><span class="chip live">Live</span></div>
-          <h3>Chicken Farm</h3>
-          <p>Hens lay eggs that bounce and roll down ramps to your farm. Merge hens up a 20-tier ladder, then rebirth for bigger multipliers.</p>
-          <p class="credit">Our team did most of the development.</p>
-          <div class="code"><div><span class="k">Island code</span><b>3858-4918-9459</b><button class="copy" type="button" data-code="3858-4918-9459">Copy</button></div></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="subhead">More from us</div>
-    <div class="games two">
-      <article class="game">
-        <div class="pic"><img src="img/brainrot_road_trip.jpg" alt="Brainrot Road Trip: a top-down view of Brainrot City" width="960" height="540" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">Driving and delivery</span><span class="chip">Coming soon</span></div>
-          <h3>Brainrot Road Trip</h3>
-          <p>Drive around Brainrot City carrying silly creatures to their stops. Rough driving shakes your cargo and lowers your pay.</p>
-        </div>
-      </article>
-      <article class="game">
-        <div class="pic"><img src="img/dont_turn_back.jpg" alt="Don't Turn Back: a pale figure watches from behind a candlelit dining table" width="1280" height="720" loading="lazy"></div>
-        <div class="body">
-          <div class="row1"><span class="genre">First-person horror</span><span class="chip live">Live</span></div>
-          <h3>Don't Turn Back</h3>
-          <p>Search a haunted mansion for your missing brother: puzzles, code locks, a UV light that reveals hidden writing, and a sanity meter that drains when you look back.</p>
-          <p class="credit">Our team did most of the development; published on a partner's Fortnite account.</p>
-          <div class="code"><div><span class="k">Island code</span><b>6021-5362-3232</b><button class="copy" type="button" data-code="6021-5362-3232">Copy</button></div></div>
-        </div>
-      </article>
-    </div>
-    <p class="legend">Live = published in Fortnite. Screenshots are from our own islands; some show builds in development, as labelled.</p>
+    <img id="emblem" src="img/logo.webp" alt="Astra Vision logo">
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="sec alt" id="services">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="kicker">Services and prices</div>
-        <h2>Clear packages. <em>Fixed quotes.</em></h2>
-      </div>
-      <div>
-        <p class="lead" style="margin-bottom:16px">Prices below are starting points. Your exact price comes as a written quote with milestones and dates.</p>
-      </div>
-    </div>
-
-    <div class="plan">
-      <div class="card">
-        <div class="tier">Start with a plan</div>
-        <h3>Game Design Document</h3>
-        <p class="sub">A complete written plan for your game: core loop, progression, economy, map and UI plan, scope and a fixed build quote. Yours in full.</p>
-        <div class="big price">Free</div>
-        <p class="meta">5-7 working days · 2 revision rounds · no cost, no obligation</p>
-      </div>
-      <div class="card">
-        <div class="tier">Test the idea</div>
-        <h3>Prototype</h3>
-        <p class="sub">Your core idea, playable in Fortnite as a private test version, with a playtest session and a clear go / change / stop recommendation.</p>
-        <div class="big price">$750</div>
-        <p class="meta">3-5 days · 1 revision round · becomes the base of the full build</p>
-      </div>
-    </div>
-
-    <div class="packs">
-      <div class="card">
-        <div class="tier">Starter · up to 10 days</div>
-        <h3>Premium mini-game</h3>
-        <div class="rows">
-          <div><span>Mini-game</span><span class="price"><span class="from">from</span>$2,500</span></div>
-        </div>
-        <ul class="lst">
-          <li>One core loop, one themed map or hub</li>
-          <li>Up to 4 custom Verse systems</li>
-          <li>HUD and menus in your brand style</li>
-          <li>Publishing support, 14 days of bug fixes</li>
-        </ul>
-      </div>
-      <div class="card hi">
-        <div class="tier">Professional · up to 15 days</div>
-        <h3>Simulator or multiplayer</h3>
-        <div class="rows">
-          <div><span>Premium simulator</span><span class="price"><span class="from">from</span>$4,000</span></div>
-          <div><span>Multiplayer experience</span><span class="price"><span class="from">from</span>$5,500</span></div>
-        </div>
-        <ul class="lst">
-          <li>Full GDD and economy plan</li>
-          <li>Up to 10 custom Verse systems</li>
-          <li>Custom environment and UI kit</li>
-          <li>30 days of bug fixes after launch</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="tier">Premium Studio · up to 20 days</div>
-        <h3>Original flagship game</h3>
-        <div class="rows">
-          <div><span>Advanced original game</span><span class="price"><span class="from">from</span>$9,000</span></div>
-          <div><span>Complex premium experience</span><span class="price"><span class="from">from</span>$15,000+</span></div>
-        </div>
-        <ul class="lst">
-          <li>Concept, GDD and technical design</li>
-          <li>Custom 3D assets and original characters</li>
-          <li>30-45 s launch trailer</li>
-          <li>Update plan for the first three months</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="custom">
-      <div class="card">
-        <div class="tier">Custom work</div>
-        <h3>Already have an island?</h3>
-        <div class="pl" style="margin-top:12px">
-          <div><b>Custom Verse system</b><span class="price"><span class="from">from</span>$300</span></div>
-          <div><b>Environment: one zone</b><span class="price"><span class="from">from</span>$600</span></div>
-          <div><b>Environment: full map</b><span class="price"><span class="from">from</span>$1,500</span></div>
-          <div><b>UI package</b><span class="price"><span class="from">from</span>$400</span></div>
-          <div><b>Island optimisation audit</b><span class="price"><span class="from">from</span>$300</span></div>
-          <div><b>Island redesign</b><span class="price"><span class="from">from</span>$1,200</span></div>
-          <div><b>Hourly, prepaid blocks of 10 h</b><span class="price">$25 <span class="from" style="margin:0 0 0 4px">/ hour</span></span></div>
-        </div>
-      </div>
-      <div class="card ops">
-        <div class="tier">Live operations</div>
-        <h3>Keep your island alive after launch</h3>
-        <div class="big price"><span class="from">from</span>$750<small>/ month</small></div>
-        <ul class="lst">
-          <li>Fixes and checks after every Fortnite update</li>
-          <li>One content update a month: a level, item, mode or event</li>
-          <li>Seasonal events planned ahead with you</li>
-          <li>A written monthly report</li>
-        </ul>
-        <p class="meta" style="margin-top:12px">Minimum 3 months, then month to month.</p>
-      </div>
-    </div>
-
-    <p class="pnote">Prices are starting points and are confirmed only in a written quote. Build days start once the plan is approved and the first payment is in; days spent waiting for your feedback or Epic's review don't count. Prices are in US dollars and exclude taxes, which are added where they apply. We never promise Discover placement, player numbers or revenue: Epic and players decide those, and no studio can promise them.</p>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="sec" id="process">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="kicker">How we work</div>
-        <h2>Written, fixed and <em>tested</em>.</h2>
-      </div>
-      <p class="lead">The same steps we use for our own games, with a clear result at the end of each one.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="dot"></div><div class="n">01</div><h3>Written plan</h3><p>A few questions, then a design document and written scope you approve before we build.</p></div>
-      <div class="step"><div class="dot"></div><div class="n">02</div><h3>Fixed price</h3><p>One fixed price per milestone. Changes are quoted in writing and start only after you approve.</p></div>
-      <div class="step"><div class="dot"></div><div class="n">03</div><h3>Private test builds</h3><p>You play each milestone in a private version of the island before anything goes public.</p></div>
-      <div class="step"><div class="dot"></div><div class="n">04</div><h3>Weekly reports</h3><p>Every week, a written report: what changed, what was tested, what comes next.</p></div>
-    </div>
-    <div class="promise">
-      <div><b>You own the island</b>It is published from your own Creator Portal team; payouts and in-island purchases go to you.</div>
-      <div><b>Honest status</b>Every feature is marked tested or untested, in our records and in our reports to you.</div>
-      <div><b>Straight talk</b>We commit to scope, quality and dates. We never promise Discover placement or player numbers.</div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section class="sec alt" id="team">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <div class="kicker">Team</div>
-        <h2>The people you talk to <em>build your game</em>.</h2>
-      </div>
-      <p class="lead">AstraVision is three co-founders. No account managers, no hand-offs.</p>
-    </div>
-    <div class="team">
-      <div class="member">
-        <div class="ava"><img src="img/team_yogesh.jpg" alt="Yogesh, co-founder of AstraVision" width="480" height="480" loading="lazy"></div>
-        <h3>Yogesh</h3>
-        <span class="chip">Co-founder · UI/UX &amp; VFX Artist</span>
-        <p>UI/UX and VFX artist. Designs the menus, on-screen displays and visual effects. Leads Water Rider, our jet-ski runner and racing game.</p>
-      </div>
-      <div class="member">
-        <div class="ava"><img src="img/team_akash.jpg" alt="Akash, co-founder of AstraVision" width="480" height="480" loading="lazy"></div>
-        <h3>Akash</h3>
-        <span class="chip">Co-founder · Level Design</span>
-        <p>Professional environment artist. Designs the levels and builds the worlds of every AstraVision game.</p>
-      </div>
-      <div class="member">
-        <div class="ava"><img src="img/team_khushi.jpg" alt="Khushi, co-founder of AstraVision" width="480" height="480" loading="lazy"></div>
-        <h3>Khushi</h3>
-        <span class="chip">Co-founder · Game Design, Verse &amp; Code</span>
-        <p>UEFN developer and claymation animator. Leads game design and writes the Verse code.</p>
-      </div>
-    </div>
-    <div class="extra">
-      <div><b>Specialists when a project needs them</b>Advanced Verse, character animation, sound and extra QA come from trusted freelancers, agreed with you in advance.</div>
-      <div><b>Based in India, working worldwide</b>India Standard Time (UTC+5:30). English. Prices in US dollars.</div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="sec" id="contact">
-  <div class="wrap contact">
+<section id="about" class="about">
+  <div class="wrap two">
     <div>
-      <div class="kicker">Contact</div>
-      <h2>Have a game idea? <em>Let's build it.</em></h2>
-      <p class="lead">Send us one paragraph about your idea and your audience. We reply with questions and the right next step: a design document, a prototype or a full game.</p>
-      <a class="mail" href="mailto:astravisionx@gmail.com">astravisionx@gmail.com</a>
-      <div class="kv">
-        <div><span class="k">Time zone</span><span>India (IST, UTC+5:30), clients worldwide</span></div>
-        <div><span class="k">YouTube</span><span><a href="https://www.youtube.com/channel/UCal3nHUNFShM2VuJFTZNQ9w" rel="noopener">Astra Vision | Fortnite Maps</a></span></div>
-        <div><span class="k">Discord</span><span><a href="https://discord.gg/Bp5hVpJdq9" rel="noopener">Player community</a></span></div>
-        <div><span class="k">Language</span><span>English</span></div>
-      </div>
+      <h2>We design and build <em>complete games</em> inside Fortnite.</h2>
+      <p class="lead">AstraVision is an independent game development studio in India. We create Fortnite islands with Unreal Editor for Fortnite (UEFN) and Verse, from the first idea to launch and the updates that follow.</p>
+      <p>We work with creators, communities and brands who want a game their audience will actually play. Every project starts with a clear design and fixed milestones, and is built by the same small team you talk to.</p>
+      <dl class="facts">
+        <div><dt>3</dt><dd>core artist-developers, building every project together</dd></div>
+        <div><dt>8</dt><dd>islands live in Fortnite today, from 10 projects</dd></div>
+        <div><dt>UEFN</dt><dd>Verse, Blender, Unreal tools, Claude Code and video production</dd></div>
+        <div><dt>IST</dt><dd>UTC+5:30, English, working worldwide</dd></div>
+      </dl>
     </div>
+    <figure><img src="img/rings.jpg" alt="A rider jumping through neon rings in Mega Ramp Skate Obby"><figcaption>Mega Ramp Skate Obby, live in Fortnite</figcaption></figure>
+  </div>
+</section>
 
-    <form id="enquiry" action="https://api.web3forms.com/submit" method="post" novalidate>
+<section id="vision" class="vision">
+  <div class="wrap">
+    <h2 class="quote">To be the studio creators trust to turn their <em>audience</em> into <em>players</em>, with games that are designed with care, built to last and honest about what they promise.</h2>
+    <p class="lead">We are a young, focused studio, so we would rather show than tell: every screenshot on this site comes from a real game our team developed. Where we worked with a partner, we say so.</p>
+    <div class="four">
+      <div><h3>Design before build</h3><p>Every project starts with a game design document and a written scope you approve. No surprises halfway through.</p></div>
+      <div><h3>Systems, not just maps</h3><p>We write gameplay in Verse: progression, saves, economies, multiplayer rules. That is what keeps players coming back.</p></div>
+      <div><h3>Worlds with identity</h3><p>Custom environments, 3D assets and UI that look like your brand, not like a template.</p></div>
+      <div><h3>Honest promises</h3><p>We commit to scope, quality, dates and communication. We never promise Discover placement or player numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="work"></div><!-- older links and PDFs point to #work -->
+<section id="games" class="games" aria-label="Our games">
+  <canvas id="planet" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head"><h2>Every game is <em>its own world</em>.</h2>
+      <p>Pick a planet to land on it. Drag to spin it, or use the arrow keys. To play for real, open Fortnite, choose Island Code and enter the number.</p></div>
+    <div class="stage">
+      <article id="info" aria-live="polite"></article>
+      <div id="spin" aria-hidden="true"></div>
+      <figure id="shot"><img alt="" id="shotimg"><figcaption id="shotcap"></figcaption></figure>
+    </div>
+    <div class="rail" role="tablist" aria-label="Choose a game" id="rail"></div>
+  </div>
+</section>
+
+<section id="build" class="build">
+  <div class="wrap">
+    <div class="head"><h2>Genres we have <em>already built</em> in UEFN.</h2><p>Choose a game to visit its planet.</p></div>
+    <div class="grid6">
+      <div class="cell"><h3>Racing and runners</h3><p>Vehicles, lanes, races, coins and garages. Smooth controls on every platform.</p><div class="exs"><button type="button" data-world="0"><b>Water Rider</b><span>Live</span></button></div></div>
+      <div class="cell"><h3>Obbies and skill courses</h3><p>Themed levels, moving hazards, checkpoints, tricks and speed upgrades.</p><div class="exs"><button type="button" data-world="2"><b>Mega Ramp Skate Obby</b><span>Live</span></button></div></div>
+      <div class="cell"><h3>Party and arena games</h3><p>Fast rounds, last-player-standing rules, hub towns with shops and challenges.</p><div class="exs"><button type="button" data-world="3"><b>Tile Dash</b><span>Live</span></button></div></div>
+      <div class="cell"><h3>Open worlds and sandboxes</h3><p>Open cities, vehicles, jobs and deliveries, original characters, random events.</p><div class="exs"><button type="button" data-world="7"><b>Brainrot Road Trip</b><span class="soft">Coming soon</span></button><div class="ex"><b>Dirt Bike Open World</b><span>Live</span></div></div></div>
+      <div class="cell"><h3>Simulators and tycoons</h3><p>Upgrade loops, rebirths, saved progress and in-island offers.</p><div class="exs"><button type="button" data-world="4"><b>Clean The Popcorn!</b><span>Live</span></button><button type="button" data-world="5"><b>Chicken Farm</b><span>Live</span></button><button type="button" data-world="1"><b>Cool the Sun</b><span>Live</span></button></div></div>
+      <div class="cell"><h3>Story, horror and creative</h3><p>Guided tasks, puzzles, cinematics and creative tools.</p><div class="exs"><button type="button" data-world="6"><b>Don't Turn Back</b><span>Live</span></button><div class="ex"><b>The Claymation Studio</b><span class="soft">Game jam build</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="play">
+  <div class="wrap">
+    <div class="head"><h2>Play the idea <em>first</em>.</h2>
+      <p>Before a full build, we make your core idea playable. These are three small browser versions of ideas from our own islands, so you can feel how one simple rule becomes a game. The full games are in Fortnite.</p></div>
+    <div class="cab">
+      <div class="tabs" role="tablist" aria-label="Choose a prototype" id="ptabs"></div>
+      <div class="screen"><canvas id="game" tabindex="0" aria-label="Prototype game screen"></canvas>
+        <div id="gover"><h3 id="gtitle"></h3><p id="ghow"></p><button class="btn" id="gstart" type="button">Play</button></div>
+        <div id="hud"><span id="h1"></span><span id="h2"></span><span id="h3"></span></div></div>
+      <p class="hint" id="ghint"></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <div class="wrap">
+    <div class="head"><h2>One team for <em>code, world and content</em>.</h2></div>
+    <div class="three"><div><h3>Gameplay and Verse</h3><ul><li><b>Saved progress</b>: coins, upgrades and unlocks that persist</li><li><b>Economies</b>: currencies, upgrade curves, rebirths, in-island V-Bucks offers</li><li><b>Multiplayer rules</b>: races, rounds, shared goals, join in progress</li><li><b>HUD and UI</b>: shops, garages, pickers, results screens</li><li><b>Tools</b>: scripts that place levels and test builds faster</li></ul></div><div><h3>World and art</h3><ul><li><b>Environments</b> and level design by a professional environment artist</li><li><b>3D assets</b> in Blender: track kits, props, vehicles, boards</li><li><b>Original characters</b> designed for each game</li><li><b>Materials</b>, textures, lighting and sky</li><li><b>Mobile-friendly</b> performance budgets from day one</li></ul></div><div><h3>Production and content</h3><ul><li><b>Game design documents</b> and technical plans</li><li><b>Rapid prototypes</b>: a playable core loop in days</li><li><b>Playtests and QA</b> with written checklists</li><li><b>Gameplay trailers</b> and short-form video</li><li><b>Animation</b>, including a claymation background</li></ul></div></div>
+    <div class="strip"><img src="img/garage.jpg" alt="Boat garage in Water Rider"><img src="img/welcome.jpg" alt="Welcome screen in Tile Dash"><img src="img/cts.jpg" alt="Spraying the Sun in Cool the Sun"><img src="img/rides.jpg" alt="Ride picker in Mega Ramp Skate Obby"></div>
+    <p class="cap">In game: Water Rider, Tile Dash, Cool the Sun, Mega Ramp Skate Obby</p>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="head"><h2>From a first idea to <em>monthly updates</em>.</h2></div>
+    <div class="svc"><article><h3>Build</h3><p class="sub">Complete games</p><dl><dt>Complete game development</dt><dd>Concept, design, build, QA and launch support.</dd><dt>Free design document and prototypes</dt><dd>Test an idea quickly before you commit to a full build.</dd><dt>Multiplayer games</dt><dd>Co-op and competitive rules, rounds and team play.</dd><dt>Verse programming</dt><dd>Custom systems added to new or existing islands.</dd></dl><p class="best"><b>Best for</b> creators launching their own game</p></article><article><h3>Craft</h3><p class="sub">Worlds and assets</p><dl><dt>Environments and level design</dt><dd>Hubs, maps and levels built around your brand.</dd><dt>3D assets, props and materials</dt><dd>Custom models made in Blender for UEFN.</dd><dt>UI, VFX and gameplay systems</dt><dd>Menus, HUDs, shops and the effects that sell them.</dd></dl><p class="best"><b>Best for</b> teams that need a world or extra hands</p></article><article><h3>Grow</h3><p class="sub">Existing islands</p><dl><dt>Optimisation and QA</dt><dd>Performance, memory and multiplayer testing.</dd><dt>Island redesign and upgrades</dt><dd>New look, new systems, new reasons to return.</dd><dt>Monthly live operations</dt><dd>Updates, events and a written monthly report.</dd></dl><p class="best"><b>Best for</b> islands that are already live</p></article></div>
+  </div>
+</section>
+
+<section id="plan" class="plan">
+  <div class="wrap">
+    <div class="head"><h2>Plan your game.</h2>
+      <p>Choose what you need and see a starting price and build time straight away. Your exact price comes as a written quote after the free design document.</p></div>
+    <div class="planner">
+      <form id="pform">
+        <fieldset><legend>What do you need?</legend><div class="opts" id="o-pack"></div></fieldset>
+        <fieldset id="f-genre"><legend>What kind of game?</legend><div class="opts chips" id="o-genre"></div></fieldset>
+        <fieldset id="f-work" hidden><legend>What should we work on? Choose any.</legend><div class="opts" id="o-work"></div></fieldset>
+        <label class="live"><input type="checkbox" id="o-live"><span><b>Add monthly live operations</b> Fixes after Fortnite updates and one content update a month. From $750 a month, minimum 3 months.</span></label>
+        <label for="o-idea" class="lab">Your idea in a few lines</label>
+        <textarea id="o-idea" rows="3" placeholder="Example: a co-op cooking race for my community"></textarea>
+      </form>
+      <aside id="ticket" aria-live="polite">
+        <h3 id="t-name"></h3>
+        <p class="price"><small>Starting from</small><b id="t-price"></b><span id="t-live"></span></p>
+        <p class="days" id="t-days"></p>
+        <ul id="t-list"></ul>
+        <a class="btn" id="t-send" href="#enquiry">Send this plan</a>
+        <button class="btn ghost" id="t-copy" type="button">Copy plan</button>
+        <p class="fine">You add your name and email in the next step. Prices are in US dollars and exclude taxes.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="head"><h2>Six steps, <em>clear approvals</em> at each one.</h2></div>
+    <ol class="path" id="path"><li><h3>Discover</h3><p>A short questionnaire about your audience, goals, budget and dates.</p><p class="you">You receive<b>Project brief</b></p></li><li><h3>Design</h3><p>A free game design document, scope, milestones and a fixed quotation.</p><p class="you">You approve<b>GDD and quote</b></p></li><li><h3>Prototype</h3><p>The core loop, playable early, so we change direction cheaply if needed.</p><p class="you">You play<b>Private test build</b></p></li><li><h3>Production</h3><p>World, systems, UI and content, delivered in milestone builds.</p><p class="you">Every week<b>Written progress report</b></p></li><li><h3>QA and launch</h3><p>Multiplayer and device testing, fixes, and publishing support.</p><p class="you">You sign off<b>Release candidate</b></p></li><li><h3>Live ops</h3><p>Optional updates, seasonal events and improvements after launch.</p><p class="you">Every month<b>Update and report</b></p></li></ol>
+    <ul class="guar"><li>Fixed scope per milestone</li><li>Written change requests</li><li>Agreed revision rounds</li><li>Files and handover document at the end</li></ul>
+  </div>
+</section>
+
+<section id="team" class="team">
+  <div class="wrap">
+    <div class="head"><h2>A small team. <em>The people you talk to</em> build your game.</h2></div>
+    <div class="crew"><figure><img src="img/team_yogesh.jpg" alt="Yogesh"><figcaption><h3>Yogesh</h3><b>Co-founder, UI/UX and VFX artist</b><p>UI/UX and VFX artist. Designs the menus, on-screen displays and visual effects. Leads Water Rider, our jet ski runner and racing game.</p></figcaption></figure><figure><img src="img/team_akash.jpg" alt="Akash"><figcaption><h3>Akash</h3><b>Co-founder, level design</b><p>Professional environment artist. Designs the levels and builds the worlds of every AstraVision game.</p></figcaption></figure><figure><img src="img/team_khushi.jpg" alt="Khushi"><figcaption><h3>Khushi</h3><b>Co-founder, game design, Verse and code</b><p>UEFN developer and claymation animator. Leads game design and writes the Verse code; creator of the Happiemation channel.</p></figcaption></figure></div>
+    <div class="extra"><p><b>Specialists when a project needs them</b>Advanced Verse, character animation, sound and extra QA are brought in from trusted freelancers, agreed with you in advance.</p>
+    <p><b>No middle layer</b>You talk directly to the co-founders who design and build your game. No account managers, no hand-offs.</p></div>
+  </div>
+</section>
+
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="head"><h2>What you can <em>count on</em>.</h2></div>
+    <div class="six"><div><h3>The full journey</h3><p>Concept, design, code, art, QA, launch and updates from one team, so nothing is lost between vendors.</p></div><div><h3>Real Verse depth</h3><p>Saves, economies, multiplayer races and custom UI, built and tested by our team.</p></div><div><h3>Fast first playable</h3><p>You play your core idea early, before the big spend.</p></div><div><h3>Built for your audience</h3><p>Your brand, characters and in-jokes turned into a game your viewers recognise.</p></div><div><h3>Transparent pricing</h3><p>Fixed quotes per milestone, written change requests, no hidden extras.</p></div><div><h3>Straight talk</h3><p>No promised Discover placement or player counts. Clear dates, honest updates.</p></div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reach">
+    <div>
+      <h2>Let's build your <em>world</em>.</h2>
+      <ol class="start"><li>Send us your idea. One paragraph is enough.</li><li>A few questions from us.</li><li>A free game design document with a fixed quote, in 5 to 7 working days.</li></ol>
+    </div>
+    <form id="enquiry" action="https://api.web3forms.com/submit" method="post">
       <input type="hidden" name="access_key" value="529f95a2-6283-4bc5-8ee3-cc3e0761fad3">
       <input type="hidden" name="subject" value="New project enquiry from the AstraVision website">
       <input type="hidden" name="from_name" value="AstraVision website">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="f2">
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <div class="field"><label for="f-company">Company or channel <i>(optional)</i></label><input id="f-company" name="company" autocomplete="organization"></div>
-      <div class="f2">
-        <div class="field"><label for="f-type">Project type</label>
-          <select id="f-type" name="project_type">
-            <option>Not sure yet</option>
-            <option>Game Design Document (free)</option>
-            <option>Prototype</option>
-            <option>Starter: premium mini-game</option>
-            <option>Professional: simulator or multiplayer</option>
-            <option>Premium Studio: original flagship game</option>
-            <option>Custom Verse, environment or UI work</option>
-            <option>Optimisation or redesign of a live island</option>
-            <option>Live operations</option>
-          </select>
-        </div>
-        <div class="field"><label for="f-budget">Budget range</label>
-          <select id="f-budget" name="budget">
-            <option>Not sure yet</option>
-            <option>Under $750</option>
-            <option>$750 - 2,500</option>
-            <option>$2,500 - 5,500</option>
-            <option>$5,500 - 15,000</option>
-            <option>Over $15,000</option>
-          </select>
-        </div>
-      </div>
-      <div class="field"><label for="f-time">Timeline</label>
-        <select id="f-time" name="timeline">
-          <option>Flexible</option>
-          <option>Within 10 days</option>
-          <option>Within 15 days</option>
-          <option>Within 20 days</option>
-          <option>Start later</option>
-        </select>
-      </div>
-      <div class="field"><label for="f-msg">Your idea</label><textarea id="f-msg" name="message" placeholder="Your audience, the game you have in mind, and any dates that matter." required></textarea></div>
-      <div class="formfoot">
-        <button class="btn" type="submit">Send</button>
-        <p>Your message goes straight to our inbox through Web3Forms, a form-to-email service. We use your email only to reply.</p>
-      </div>
-      <p class="status" id="f-status" role="status" aria-live="polite"></p>
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-company">Company or channel <i>(optional)</i></label><input id="f-company" name="company" autocomplete="organization"></div>
+      <div><label for="f-type">Project type</label><select id="f-type" name="project_type"><option>Not sure yet</option></select></div>
+      <div><label for="f-budget">Budget range</label><select id="f-budget" name="budget"><option>Not sure yet</option><option>Under $750</option><option>$750 - 2,500</option><option>$2,500 - 5,500</option><option>$5,500 - 15,000</option><option>Over $15,000</option></select></div>
+      <div><label for="f-time">Timeline</label><select id="f-time" name="timeline"><option>Flexible</option><option>Within 10 days</option><option>Within 15 days</option><option>Within 20 days</option><option>Start later</option></select></div>
+      <div class="wide"><label for="f-msg">Your idea</label><textarea id="f-msg" name="message" rows="5" placeholder="Your audience, the game you have in mind, and any dates that matter." required></textarea></div>
+      <button class="btn wide" type="submit">Send your idea</button>
+      <div class="wide"><p id="f-status" role="status"></p>
+      <p class="fine">Your message goes straight to our inbox through Web3Forms, a form-to-email service. We use your email only to reply.</p></div>
     </form>
+    <dl class="kv">
+      <div><dt>Email</dt><dd>astravisionx@gmail.com <button type="button" class="mini" data-copy="astravisionx@gmail.com" aria-label="Copy our email address">Copy</button></dd></div>
+      <div><dt>Discord</dt><dd><a href="https://discord.gg/Bp5hVpJdq9">discord.gg/Bp5hVpJdq9</a></dd></div>
+      <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/channel/UCal3nHUNFShM2VuJFTZNQ9w">Astra Vision | Fortnite Maps</a></dd></div>
+      <div><dt>Time zone</dt><dd>India (IST, UTC+5:30)</dd></div>
+      <div><dt>Language</dt><dd>English</dd></div>
+      <div><dt>Working style</dt><dd>Weekly reports and milestone builds</dd></div>
+      <div><dt>Billing</dt><dd>US dollars (USD)</dd></div>
+    </dl>
   </div>
 </section>
-
 </main>
-
-<footer>
-  <div class="wrap">
-    <img src="img/AstraVision_logo_on_dark.svg" alt="AstraVision" width="106" height="20" loading="lazy">
-    <p class="legal">AstraVision is an independent studio and is not affiliated with, endorsed, sponsored or approved by Epic Games, Inc. Fortnite and Unreal Editor for Fortnite are trademarks or registered trademarks of Epic Games, Inc.</p>
-    <div class="bottom"><span>© 2026 AstraVision · India</span><a href="mailto:astravisionx@gmail.com">astravisionx@gmail.com</a></div>
-  </div>
-</footer>
-
-<script src="script.js" defer></script>
+<footer><p>© 2026 AstraVision, India. <button type="button" id="replay">Replay the launch</button></p>
+<p>AstraVision is an independent studio and is not affiliated with, endorsed, sponsored or approved by Epic Games, Inc. Fortnite and Unreal Editor for Fortnite are trademarks or registered trademarks of Epic Games, Inc.</p></footer>
+<div id="toast" role="status"></div>
+<script src="app.js?v=1"></script>
 </body>
 </html>
