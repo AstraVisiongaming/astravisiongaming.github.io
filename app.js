@@ -105,10 +105,10 @@ if (!seen && !location.hash) playIntro();
 
 /* ---------- valley: the hero scene ---------- */
 const hero = shader($('scene'), NOISE + `
-uniform sampler2D img;uniform vec2 res,m;uniform float t,z;
+uniform sampler2D img;uniform vec2 res,m;uniform float t,z,hy;
 void main(){
  vec2 s=gl_FragCoord.xy/res;s.y=1.-s.y;float A=res.x/res.y,I=1.7778;vec2 u=s;
- float fx=A<.9?.36:.6;if(A<I){u.x=(s.x-.5)*A/I+.5+(1.-A/I)*(fx-.5);}else{u.y=(s.y-.5)*I/A+.5;}
+ float fx=A<.9?.36:.6;if(A<I){float k=1.;if(hy<.665){k=mix(1.,.335/(1.-hy),.5);u.y=s.y<hy?.665-(hy-s.y)*min(1.15,.665/hy):1.-(1.-s.y)*.335/(1.-hy);}u.x=(s.x-.5)*A/I*k+.5+(1.-A/I)*(fx-.5);}else{u.y=(s.y-.5)*I/A+.5;}
  u=(u-vec2(.5,.56))*(.95-.33*z)+vec2(.5,.56);
  float ground=smoothstep(.6,1.,u.y),side=smoothstep(.2,.0,u.x)*smoothstep(.2,.5,u.y)+smoothstep(.86,1.,u.x)*smoothstep(.3,.6,u.y);
  float d=clamp(.08+ground+side*.7,0.,1.2);
@@ -128,6 +128,9 @@ void main(){
  c+=vec3(.9,.8,1.)*smoothstep(.0016,.0,ac)*smoothstep(-.15,0.,al)*step(al,0.)*step(f,1.2)*sky;
  c*=1.-.45*smoothstep(.55,.0,s.x)*smoothstep(.0,.35,s.y)*step(1.,A);
  gl_FragColor=vec4(c,1.);}`);
+/* phones: hy is where the heading starts (0 top, 1 bottom). The picture moves up so its sunset, which ends at .665, stays behind the logo and the words below stay readable */
+const headline = document.querySelector('.hero h1');
+const headTop = () => { if (innerWidth > 720) return 1; const b = $('scene').getBoundingClientRect(); return clamp((headline.getBoundingClientRect().top - b.top) / b.height, .2, 1); };
 let mx = 0, my = 0, sx = 0, sy = 0;
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 const heroStart = () => {
@@ -141,7 +144,7 @@ const heroStart = () => {
     sx += (mx - sx) * Math.min(1, dt * 4); sy += (my - sy) * Math.min(1, dt * 4);
     if (!covered) heroZoom *= Math.exp(-dt * 2.1);
     $('emblem').style.transform = calm ? '' : `perspective(900px) translate3d(${sx * -14}px,${sy * -10 + Math.sin(t * 1.1) * 7}px,0) rotateY(${sx * 9}deg) rotateX(${sy * -7}deg)`;
-    if (hero) { fit($('scene'), 1.5); hero.u('res', $('scene').width, $('scene').height); hero.u('m', sx, sy); hero.u('t', t % 3600); hero.u('z', heroZoom); hero.draw(); }
+    if (hero) { fit($('scene'), 1.5); hero.u('res', $('scene').width, $('scene').height); hero.u('m', sx, sy); hero.u('t', t % 3600); hero.u('z', heroZoom); hero.u('hy', headTop()); hero.draw(); }
   });
 };
 if (art.complete && art.naturalWidth) heroStart(); else art.addEventListener('load', heroStart);
@@ -443,6 +446,17 @@ enq.addEventListener('submit', async e => {
   } catch { say("Sorry, it didn't send. Please email us at astravisionx@gmail.com.", true); }
   clearTimeout(timer); sending = false; sendBtn.removeAttribute('aria-disabled'); sendBtn.textContent = text;
 });
+
+/* ---------- menu button on phones and tablets: opens the links of the top bar as a panel ---------- */
+const topBar = $('nav'), burger = $('burger');
+const openMenu = on => { topBar.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); document.body.classList.toggle('lock', on); };
+burger.hidden = false;
+burger.onclick = () => openMenu(!topBar.classList.contains('open'));
+/* a link, the "Plan your game" button or a tap beside the panel closes it */
+topBar.addEventListener('click', e => { if (topBar.classList.contains('open') && (e.target === topBar || e.target.closest('a'))) openMenu(false); });
+topBar.addEventListener('focusout', e => { if (topBar.classList.contains('open') && e.relatedTarget && !topBar.contains(e.relatedTarget)) openMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && topBar.classList.contains('open')) { openMenu(false); burger.focus(); } });
+matchMedia('(min-width:1001px)').addEventListener('change', () => { if (topBar.classList.contains('open')) openMenu(false); });
 
 /* a direct link, such as /#contact or the /#work link in our PDFs, opens its section at once instead of scrolling down from the top */
 if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'instant' }); }
