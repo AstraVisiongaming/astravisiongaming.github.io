@@ -231,3 +231,5 @@ textarea{background:rgba(16,6,48,.6);border:1px solid rgba(207,155,255,.35)}.liv
 @media(max-width:560px){nav{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.brand b{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+footer .social a{color:var(--orchid);text-decoration:none;margin:0 2px}footer .social a:hover{color:#fff;text-decoration:underline}
